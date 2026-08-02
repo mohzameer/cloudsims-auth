@@ -17,4 +17,5 @@ export { SUPABASE_URL, SUPABASE_ANON_KEY, hasSupabase } from './env';
 export { createBrowserClient } from './browser';
 export { createServerClient } from './server';
 export { updateSession } from './middleware';
-export { getUser, loginUrl, safeReturnTo } from './helpers';
+export { getUser } from './helpers';
+export { loginUrl, safeReturnTo } from './urls';
