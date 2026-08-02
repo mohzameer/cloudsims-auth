@@ -15,9 +15,13 @@ import type { CookieOptions } from '@supabase/ssr';
  *   - local dev: leave the env var UNSET so the cookie stays host-scoped; a
  *     parent-domain cookie needs a real parent host (`*.localhost` / `lvh.me`).
  */
+const COOKIE_DOMAIN = process.env['NEXT_PUBLIC_COOKIE_DOMAIN'];
+
 export const COOKIE_OPTIONS: CookieOptions = {
-  domain: process.env['NEXT_PUBLIC_COOKIE_DOMAIN'] || undefined,
   sameSite: 'lax',
   secure: true,
   path: '/',
+  // Omit `domain` entirely when unset (local dev) rather than setting it to
+  // `undefined` — some consumers compile with `exactOptionalPropertyTypes`.
+  ...(COOKIE_DOMAIN ? { domain: COOKIE_DOMAIN } : {}),
 };
