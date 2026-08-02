@@ -1,0 +1,23 @@
+import type { CookieOptions } from '@supabase/ssr';
+
+/**
+ * The single source of truth for the CloudSims session-cookie contract.
+ *
+ * Every game that wants single-sign-on MUST write its Supabase auth cookie with
+ * these exact attributes. One mismatched attribute (a different `domain`, a
+ * `sameSite` of `strict`, a missing `secure`) means a user logged in on one game
+ * silently appears logged out on another, with no error anywhere — which is
+ * exactly why this lives in one shared package instead of being copied per repo.
+ *
+ * `domain` comes from `NEXT_PUBLIC_COOKIE_DOMAIN`:
+ *   - production: `.cloudsims.online` — the leading dot makes every subdomain
+ *     (`cloudarchitect.cloudsims.online`, `rtagi.cloudsims.online`, …) send it.
+ *   - local dev: leave the env var UNSET so the cookie stays host-scoped; a
+ *     parent-domain cookie needs a real parent host (`*.localhost` / `lvh.me`).
+ */
+export const COOKIE_OPTIONS: CookieOptions = {
+  domain: process.env['NEXT_PUBLIC_COOKIE_DOMAIN'] || undefined,
+  sameSite: 'lax',
+  secure: true,
+  path: '/',
+};
